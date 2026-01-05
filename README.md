@@ -1,90 +1,98 @@
-# Obsidian Sample Plugin
+# Obsidian Ruas
 
-This is a sample plugin for Obsidian (https://obsidian.md).
+*(Concept: Like bamboo, our life grows in segments (Ruas). The strength of the new growth relies entirely on the integrity of the nodes beneath it.)*
 
-This project uses TypeScript to provide type checking and documentation.
-The repo depends on the latest plugin API (obsidian.d.ts) in TypeScript Definition format, which contains TSDoc comments describing what it does.
+**Build a better chapter in your life.**
 
-This sample plugin demonstrates some of the basic functionality the plugin API can do.
-- Adds a ribbon icon, which shows a Notice when clicked.
-- Adds a command "Open modal (simple)" which opens a Modal.
-- Adds a plugin setting tab to the settings page.
-- Registers a global click event and output 'click' to the console.
-- Registers a global interval which logs 'setInterval' to the console.
+We often treat our notes as a static archive—a place where thoughts go to sleep. But your past is not dead data; it is the foundation of your present self. To navigate the complexity of life, we need a balanced relationship with our timeline: honoring where we came from, understanding our mistakes, and deepening our connections.
 
-## First time developing plugins?
+**Obsidian Ruas** transforms your vault from a storage locker into a **tool for emotional intelligence**. It connects your Past, Present, and Future, helping you triangulate your position in life through three core pillars:
 
-Quick starting guide for new plugin devs:
+* **Meaningful Relationships:** Remembering the small details that make loved ones feel seen.
+* **Learning & Growth:** Reviewing past mistakes and achievements to guide today's decisions.
+* **Gratitude:** Rediscovering forgotten joys to balance the stress of the present.
 
-- Check if [someone already developed a plugin for what you want](https://obsidian.md/plugins)! There might be an existing plugin similar enough that you can partner up with.
-- Make a copy of this repo as a template with the "Use this template" button (login to GitHub if you don't see it).
-- Clone your repo to a local development folder. For convenience, you can place this folder in your `.obsidian/plugins/your-plugin-name` folder.
-- Install NodeJS, then run `npm i` in the command line under your repo folder.
-- Run `npm run dev` to compile your plugin from `main.ts` to `main.js`.
-- Make changes to `main.ts` (or create new `.ts` files). Those changes should be automatically compiled into `main.js`.
-- Reload Obsidian to load the new version of your plugin.
-- Enable plugin in settings window.
-- For updates to the Obsidian API run `npm update` in the command line under your repo folder.
+---
 
-## Releasing new releases
+## The Concept: Ruas
 
-- Update your `manifest.json` with your new version number, such as `1.0.1`, and the minimum Obsidian version required for your latest release.
-- Update your `versions.json` file with `"new-plugin-version": "minimum-obsidian-version"` so older versions of Obsidian can download an older version of your plugin that's compatible.
-- Create new GitHub release using your new version number as the "Tag version". Use the exact version number, don't include a prefix `v`. See here for an example: https://github.com/obsidianmd/obsidian-sample-plugin/releases
-- Upload the files `manifest.json`, `main.js`, `styles.css` as binary attachments. Note: The manifest.json file must be in two places, first the root path of your repository and also in the release.
-- Publish the release.
+In Indonesian, **"Ruas"** refers to the hard node or segment of a bamboo stalk. Bamboo does not grow in one continuous, weak line; it grows in distinct chapters. The "node" is the hardest part—often formed during times of stress or transition—but it is exactly what gives the bamboo its strength to grow higher.
 
-> You can simplify the version bump process by running `npm version patch`, `npm version minor` or `npm version major` after updating `minAppVersion` manually in `manifest.json`.
-> The command will bump version in `manifest.json` and `package.json`, and add the entry for the new version to `versions.json`
+This plugin helps you identify and revisit these nodes. It ensures that the lessons and memories of yesterday actively support the growth of today.
 
-## Adding your plugin to the community plugin list
+---
 
-- Check the [plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines).
-- Publish an initial version.
-- Make sure you have a `README.md` file in the root of your repo.
-- Make a pull request at https://github.com/obsidianmd/obsidian-releases to add your plugin.
+## Key Features
 
-## How to use
+### 🕰️ The "On This Day" Engine
 
-- Clone this repo.
-- Make sure your NodeJS is at least v16 (`node --version`).
-- `npm i` or `yarn` to install dependencies.
-- `npm run dev` to start compilation in watch mode.
+Ruas sits in your sidebar, acting as a daily compass. It scans your entire vault to find notes, journals, and logs created on this exact day in previous years. It strips away the noise, presenting you with clean, readable memory cards that include excerpts and thumbnails.
 
-## Manually installing the plugin
+### 🏛️ Life Pillars (Context Filters)
 
-- Copy over `main.js`, `styles.css`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/your-plugin-id/`.
+Life is not just a single stream of events. You have different roles and needs. Ruas allows you to define your own **Life Pillars**—custom contexts that filter your history.
 
-## Improve code quality with eslint
-- [ESLint](https://eslint.org/) is a tool that analyzes your code to quickly find problems. You can run ESLint against your plugin to find common bugs and ways to improve your code. 
-- This project already has eslint preconfigured, you can invoke a check by running`npm run lint`
-- Together with a custom eslint [plugin](https://github.com/obsidianmd/eslint-plugin) for Obsidan specific code guidelines.
-- A GitHub action is preconfigured to automatically lint every commit on all branches.
+* Need to focus on work? Toggle the **💡 Wisdom** pillar to see past project post-mortems.
+* Feeling lonely? Toggle the **💜 Relationships** pillar to relive memories with friends and family.
+* Need perspective? Toggle **🟢 Gratitude** to see what made you smile years ago.
 
-## Funding URL
+### 🎨 Visual & Emotional Cues
 
-You can include funding URLs where people who use your plugin can financially support it.
+Every memory is tagged and color-coded based on your Pillars. You don't just see a list of files; you see a map of your emotional history. A purple border signals a moment of connection; a yellow border signals a hard-earned lesson.
 
-The simple way is to set the `fundingUrl` field to your link in your `manifest.json` file:
+---
 
-```json
-{
-    "fundingUrl": "https://buymeacoffee.com"
-}
-```
+## Workflows & Use Cases
 
-If you have multiple URLs, you can also do:
+Ruas is most powerful when used intentionally. Here is how you can use it to create a feedback loop between your past and future self.
 
-```json
-{
-    "fundingUrl": {
-        "Buy Me a Coffee": "https://buymeacoffee.com",
-        "GitHub Sponsor": "https://github.com/sponsors",
-        "Patreon": "https://www.patreon.com/"
-    }
-}
-```
+### 1. The Relationship Gardener
 
-## API Documentation
+* **The Problem:** We often rely on social media to remember birthdays, but we forget the *context*—the conversations, the struggles, and the shared moments.
+* **The Workflow:** When you meet a friend, log a quick note linking them (`[[Sarah]]`) and tag it with your Relationship pillar (e.g., `#family`).
+* **The Ruas Benefit:** One year later, Ruas surfaces this note. You text Sarah: *"Hey, I was just remembering that coffee we had last year where you were worried about your new job. Look at how far you've come!"*
+* **Result:** A deeper, genuine human connection.
 
-See https://docs.obsidian.md
+### 2. The Wisdom Loop (Mistakes & Achievements)
+
+* **The Problem:** We tend to repeat the same mistakes because we forget the pain of the lesson.
+* **The Workflow:** After a project fails or succeeds, write a brief "Post-Mortem" note. Tag it `#lesson` or `#mistake`.
+* **The Ruas Benefit:** On the anniversary of that project, Ruas reminds you of the lesson. If you see *"Failed because I didn't test on mobile"* right before you start a new project today, you inherently avoid the trap.
+* **Result:** Cumulative wisdom. You stop making "Level 1" mistakes and start solving "Level 2" problems.
+
+### 3. The Gratitude Anchor
+
+* **The Problem:** The "Hedonic Treadmill" makes us take our current blessings for granted.
+* **The Workflow:** Tag small wins or moments of peace with `#gratitude`.
+* **The Ruas Benefit:** On a stressful Tuesday, Ruas shows you a note from 3 years ago where you were *wishing* for the job or stability you have right now.
+* **Result:** Instant perspective shift and anxiety relief.
+
+---
+
+## Guiding Principles
+
+To get the most out of Obsidian Ruas, follow these simple principles when taking notes:
+
+1. **Tag with Intent:** Don't just tag for organization; tag for *future retrieval*. Ask yourself: "Which Pillar does this note belong to?"
+2. **Date Your Memories:** Ensure your notes have a date (in Frontmatter or file creation time) so Ruas can place them in your timeline.
+3. **Link People:** Always use `[[WikiLinks]]` for people. It grounds your memories in your community.
+4. **Embrace the "Bad" Nodes:** Don't shy away from keeping notes about mistakes or hard times. When Ruas surfaces them years later, they serve as proof of your resilience.
+
+---
+
+## Installation & Setup
+
+1. Open **Settings** > **Community Plugins** in Obsidian.
+2. Search for `Ruas`.
+3. Click **Install** and **Enable**.
+4. Go to **Settings** > **Ruas** to configure your **Life Pillars**:
+
+* *Name:* e.g., "Relationships"
+* *Tags:* `#family, #friends`
+* *Color:* Pick a color that resonates (e.g., Purple).
+
+1. Open the right sidebar to see your **Ruas**.
+
+---
+
+*"To know where you are going (Paran), you must understand where you came from (Sangkan)."*
