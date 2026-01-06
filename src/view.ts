@@ -1,5 +1,5 @@
 import { ItemView, WorkspaceLeaf, setIcon, MarkdownRenderer } from 'obsidian';
-import RuasPlugin from './main';
+import RuasPlugin, { FilterMode } from './main';
 import { RuasService, RuasNote } from './service';
 
 export const VIEW_TYPE_RUAS = 'ruas-view';
@@ -42,7 +42,22 @@ export class RuasView extends ItemView {
         container.addClass('ruas-container');
 
         const headerEl = container.createEl('div', { cls: 'ruas-header' });
-        headerEl.createEl('h4', { text: 'On this day' });
+        const titleEl = headerEl.createEl('h4', { cls: 'ruas-title-clickable' });
+
+        // Create clickable text with filter mode
+        const filterText = this.getFilterText(this.plugin.settings.filterMode);
+        titleEl.createSpan({ text: 'On this ' });
+        const filterModeSpan = titleEl.createSpan({
+            text: filterText,
+            cls: 'ruas-filter-mode'
+        });
+
+        filterModeSpan.addEventListener('click', async () => {
+            this.plugin.settings.filterMode = this.getNextFilterMode(this.plugin.settings.filterMode);
+            await this.plugin.saveSettings();
+            void this.render();
+        });
+
         const refreshBtn = headerEl.createEl('button', { cls: 'clickable-icon' });
         setIcon(refreshBtn, 'refresh-cw');
         refreshBtn.onclick = () => { void this.render(); };
@@ -50,18 +65,41 @@ export class RuasView extends ItemView {
         const contentEl = container.createEl('div', { cls: 'ruas-content' });
         contentEl.createEl('p', { text: 'Gathering your chapters...', cls: 'ruas-loading' });
 
-        const groupedNotes = await this.service.getRuasNotes();
+        const groupedNotes = await this.service.getRuasNotes(this.plugin.settings.filterMode);
         contentEl.empty();
 
         if (groupedNotes.size === 0) {
             const emptyState = contentEl.createEl('div', { cls: 'ruas-empty' });
-            emptyState.createEl('div', { text: 'No past chapters found for today.' });
+            emptyState.createEl('div', { text: `No past chapters found for this ${filterText}.` });
             return;
         }
 
         for (const [year, notes] of groupedNotes) {
             this.renderYearGroup(contentEl, year, notes);
         }
+    }
+
+    private getFilterText(mode: FilterMode): string {
+        switch (mode) {
+            case 'day':
+                return 'day';
+            case 'week':
+                return 'week';
+            case 'month':
+                return 'month';
+            case 'weekday': {
+                const today = new Date();
+                const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                return weekdays[today.getDay()] ?? 'day';
+            }
+        }
+    }
+
+    private getNextFilterMode(current: FilterMode): FilterMode {
+        const modes: FilterMode[] = ['day', 'week', 'month', 'weekday'];
+        const currentIndex = modes.indexOf(current);
+        const nextIndex = (currentIndex + 1) % modes.length;
+        return modes[nextIndex] ?? 'day';
     }
 
     renderYearGroup(container: HTMLElement, year: number, notes: RuasNote[]) {

@@ -1,4 +1,5 @@
 import { App, TFile } from 'obsidian';
+import { FilterMode } from './main';
 
 export interface RuasNote {
     file: TFile;
@@ -15,6 +16,7 @@ export interface RuasSettings {
     dateProperty: string;
     showTime: boolean;
     imageFrontmatterFields: string[];
+    filterMode: FilterMode;
 }
 
 export class RuasService {
@@ -26,12 +28,7 @@ export class RuasService {
         this.settings = settings;
     }
 
-    async getRuasNotes(): Promise<Map<number, RuasNote[]>> {
-        const today = new Date();
-        const currentMonth = today.getMonth();
-        const currentDay = today.getDate();
-        const currentYear = today.getFullYear();
-
+    async getRuasNotes(filterMode: FilterMode = 'day'): Promise<Map<number, RuasNote[]>> {
         const notes: RuasNote[] = [];
         const files = this.app.vault.getMarkdownFiles();
 
@@ -39,10 +36,7 @@ export class RuasService {
             const dateObj = this.getFileDate(file);
             if (!dateObj) continue;
 
-            if (dateObj.getMonth() === currentMonth &&
-                dateObj.getDate() === currentDay &&
-                dateObj.getFullYear() < currentYear) {
-
+            if (this.matchesFilter(dateObj, filterMode)) {
                 const noteData = await this.processNote(file, dateObj);
                 notes.push(noteData);
             }
@@ -59,6 +53,50 @@ export class RuasService {
         });
 
         return grouped;
+    }
+
+    private matchesFilter(dateObj: Date, filterMode: FilterMode): boolean {
+        const today = new Date();
+        const currentYear = today.getFullYear();
+
+        // Exclude current year for all filters
+        if (dateObj.getFullYear() >= currentYear) {
+            return false;
+        }
+
+        switch (filterMode) {
+            case 'day':
+                return dateObj.getMonth() === today.getMonth() &&
+                    dateObj.getDate() === today.getDate();
+
+            case 'week': {
+                const currentWeek = this.getISOWeek(today);
+                const dateWeek = this.getISOWeek(dateObj);
+                return currentWeek === dateWeek;
+            }
+
+            case 'month':
+                return dateObj.getMonth() === today.getMonth();
+
+            case 'weekday':
+                return dateObj.getDay() === today.getDay();
+
+            default:
+                return false;
+        }
+    }
+
+    // ISO 8601 week calculation
+    private getISOWeek(date: Date): number {
+        const tempDate = new Date(date.getTime());
+        // Set to nearest Thursday: current date + 4 - current day number
+        // Make Sunday's day number 7
+        tempDate.setDate(tempDate.getDate() + 4 - (tempDate.getDay() || 7));
+        // Get first day of year
+        const yearStart = new Date(tempDate.getFullYear(), 0, 1);
+        // Calculate full weeks to nearest Thursday
+        const weekNo = Math.ceil((((tempDate.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
+        return weekNo;
     }
 
     private getFileDate(file: TFile): Date | null {
