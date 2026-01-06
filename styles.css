@@ -20,6 +20,26 @@
     font-weight: 600;
 }
 
+.ruas-title-clickable {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ruas-filter-mode {
+    color: var(--interactive-accent);
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    font-weight: 700;
+}
+
+.ruas-filter-mode:hover {
+    background-color: var(--background-modifier-hover);
+    text-decoration: underline;
+}
+
 /* Year Group */
 .ruas-year-group {
     margin-bottom: 24px;

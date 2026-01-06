@@ -2,16 +2,20 @@ import { Plugin, WorkspaceLeaf } from 'obsidian';
 import { RuasView, VIEW_TYPE_RUAS } from './view';
 import { RuasSettingTab } from './settings';
 
+export type FilterMode = 'day' | 'week' | 'month' | 'weekday';
+
 interface RuasSettings {
 	dateProperty: string;
 	showTime: boolean;
 	imageFrontmatterFields: string[];
+	filterMode: FilterMode;
 }
 
 const DEFAULT_SETTINGS: RuasSettings = {
 	dateProperty: 'date',
 	showTime: false,
-	imageFrontmatterFields: ['image', 'cover', 'thumbnail']
+	imageFrontmatterFields: ['image', 'cover', 'thumbnail'],
+	filterMode: 'day'
 }
 
 export default class RuasPlugin extends Plugin {
